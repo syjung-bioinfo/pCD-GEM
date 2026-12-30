@@ -1,0 +1,35 @@
+--- a/cobra/solvers/gurobi_solver.py
++++ b/cobra/solvers/gurobi_solver.py
+@@ -218,11 +218,16 @@
+         for the_reaction in the_metabolite._reaction:
+             constraint_coefficients.append(_float(the_reaction._metabolites[the_metabolite]))
+             constraint_variables.append(reaction_to_variable[the_reaction])
+-        #Add the metabolite to the problem
+-        lp.addConstr(LinExpr(constraint_coefficients, constraint_variables),
+-                     sense_dict[the_metabolite._constraint_sense.upper()],
+-                     the_metabolite._bound,
+-                     str(i))
++        #Add the metabolite to the problem (Gurobi 10+ API)
++        _expr = LinExpr(constraint_coefficients, constraint_variables)
++        _sense = the_metabolite._constraint_sense.upper()
++        _rhs = float(the_metabolite._bound)
++        if _sense == 'E':
++            lp.addConstr(_expr == _rhs, name=str(i))
++        elif _sense == 'L':
++            lp.addConstr(_expr <= _rhs, name=str(i))
++        else:
++            lp.addConstr(_expr >= _rhs, name=str(i))
+ 
+     # Set objective to quadratic program
+     if quadratic_component is not None:
+--- a/cobra/manipulation/delete.py
++++ b/cobra/manipulation/delete.py
+@@ -18,7 +18,7 @@
+     active_metabolites = []
+     for the_metabolite in cobra_model.metabolites:
+         if len(the_metabolite._reaction) == 0:
+-            the_metabolite.remove_from_model()
++            the_metabolite.remove_from_model(cobra_model)
+             inactive_metabolites.append(the_metabolite)
+         else:
+             active_metabolites.append(the_metabolite)

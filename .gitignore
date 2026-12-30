@@ -1,0 +1,18 @@
+# Models and fluxes downloaded from Zenodo. See data/README.md.
+# data/input_data/ ships with the repository; the Seurat object in it does not.
+data/*
+!data/.gitkeep
+!data/README.md
+!data/input_data/
+data/input_data/*.rds
+
+# Third-party installations expected at the repository root
+/RAVEN/
+/gurobi/
+/ARACNe-AP/
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.Rhistory
+.RData
