@@ -4,9 +4,12 @@
 %
 % Run with: matlab -batch "run('gem_reconstruction/human2/matlab/essential_task_check.m')"
 
-% Point the next two lines at your own RAVEN and Gurobi installations.
+% Point the next line at your own RAVEN installation, and set GUROBI_HOME (or run gurobi_setup).
 addpath(genpath('RAVEN'));
-addpath('gurobi/linux64/matlab');
+gurobiHome = getenv('GUROBI_HOME');
+if ~isempty(gurobiHome)
+    addpath(fullfile(gurobiHome, 'matlab'));
+end
 addpath('gem_reconstruction/human2/matlab');
 
 root = 'data/human2';

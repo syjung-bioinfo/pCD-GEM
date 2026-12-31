@@ -62,7 +62,7 @@ python gem_reconstruction/human2/human2_pipeline.py collect
 - **Inputs**
   - `data/input_data/{Control,CD}_entrez_tpm.csv.gz`
   - `tf_metabolism/data/Recon2M.2_Entrez_Gene_BIGG.xml` (Recon 2M.2)
-  - `data/human2/reference/Human-GEM/` (Human-GEM v2.0.1), `RAVEN/`, `gurobi/` (Human-GEM v2)
+  - `data/human2/reference/Human-GEM/` (Human-GEM v2.0.1), `RAVEN/`, and Gurobi (`GUROBI_HOME` or MATLAB path) (Human-GEM v2)
 - **Outputs**
   - `data/recon2m2/cd_vs_control/`: sample-specific Recon 2M.2 SBML models and LAD fluxes (`flux1.csv`, `flux2.csv`)
   - `data/human2/results/pediatric_GSE117993/ftinit_lad/`: Human-GEM v2 SBML models (`models_{Control,CD}/`) and pooled fluxes (`flux_{Control,CD}.csv`)

@@ -8,7 +8,6 @@ data/input_data/*.rds
 
 # Third-party installations expected at the repository root
 /RAVEN/
-/gurobi/
 /ARACNe-AP/
 
 __pycache__/

@@ -11,7 +11,9 @@ transcriptomes from pediatric Crohn's disease (CD).
 - MATLAB R2026a with [RAVEN](https://github.com/SysBioChalmers/RAVEN) 2.11.3
 - [ARACNe-AP](https://github.com/califano-lab/ARACNe-AP) with Java 8
 
-Gurobi, RAVEN and ARACNe-AP are expected at the repository root (`gurobi/`, `RAVEN/`, `ARACNe-AP/`).
+RAVEN and ARACNe-AP are expected at the repository root (`RAVEN/`, `ARACNe-AP/`). For the
+Human-GEM v2 MATLAB scripts, set `GUROBI_HOME` (or add Gurobi's `matlab/` directory to the
+MATLAB path).
 
 ## Installation
 
